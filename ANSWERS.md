@@ -20,11 +20,11 @@ Three issues
 
 I need to document three actual issues from my original scan. For each issue:
 
-Rule name: [INSERT ACTUAL RULE NAME]
-File and line: [INSERT FILE AND LINE]
-What is wrong: [EXPLAIN THE ISSUE IN YOUR OWN WORDS]
-Compliant code: [SHOW THE CORRECTED CODE]
-My opinion: [EXPLAIN WHETHER I AGREE WITH THE ISSUE AND WHY]
+Rule name: \[INSERT ACTUAL RULE NAME]
+File and line: \[INSERT FILE AND LINE]
+What is wrong: \[EXPLAIN THE ISSUE IN YOUR OWN WORDS]
+Compliant code: \[SHOW THE CORRECTED CODE]
+My opinion: \[EXPLAIN WHETHER I AGREE WITH THE ISSUE AND WHY]
 
 Repeat this for all three issues.
 
@@ -54,15 +54,15 @@ Exercise 5 – Scan only your own code
 
 Question: What changed in the numbers, and why? Why is it a problem when a tool reports issues in code you didn't write?
 
-Excluding unnecessary folders such as node_modules, coverage and generated files reduces the amount of code SonarQube analyses. The number of lines and issues can therefore change. This is important because downloaded and generated code is not code that I maintain myself. Reporting issues in those files creates unnecessary noise and makes it harder to identify problems in my own application.
+Excluding unnecessary folders such as node\_modules, coverage and generated files reduces the amount of code SonarQube analyses. The number of lines and issues can therefore change. This is important because downloaded and generated code is not code that I maintain myself. Reporting issues in those files creates unnecessary noise and makes it harder to identify problems in my own application.
 
 Exercise 6 – Fix, test, repeat
 Fix table
 Rule	File	What I changed	Tests still green?
-[Actual rule]	[Actual file]	[Actual change]	Yes
-[Actual rule]	[Actual file]	[Actual change]	Yes
-[Actual rule]	[Actual file]	[Actual change]	Yes
-[Actual rule]	[Actual file]	[Actual change]	Yes
+\[Actual rule]	\[Actual file]	\[Actual change]	Yes
+\[Actual rule]	\[Actual file]	\[Actual change]	Yes
+\[Actual rule]	\[Actual file]	\[Actual change]	Yes
+\[Actual rule]	\[Actual file]	\[Actual change]	Yes
 
 Question: Why run your tests after every fix, even when the change looks small?
 
@@ -70,7 +70,7 @@ I run my tests after every fix to make sure that the change has not broken exist
 
 Question: Choose one of your fixes. Is the code easier to read now? Explain why or why not.
 
-[Describe one of your actual fixes.] The code is easier to read because [explain what improved, such as clearer separation of responsibilities, more descriptive names or simpler asynchronous control flow].
+\[Describe one of your actual fixes.] The code is easier to read because \[explain what improved, such as clearer separation of responsibilities, more descriptive names or simpler asynchronous control flow].
 
 Exercise 7 – Test coverage in SonarQube
 
@@ -80,9 +80,9 @@ The coverage percentages are not exactly the same. Vitest reports approximately 
 
 The difference can happen because the tools may calculate and display coverage using different sets of executable lines and source files. Exclusions, test-file configuration and how the LCOV report maps to the analysed source files can also affect the result.
 
-Question: Why does the script use && between the two commands? What happens if a test fails?
+Question: Why does the script use \&\& between the two commands? What happens if a test fails?
 
-The && operator makes sure that the SonarQube scan only starts if the coverage tests finish successfully. If a test fails, the first command returns a non-zero exit code and the scanner command will not run. This prevents an analysis from being submitted when the tests have failed.
+The \&\& operator makes sure that the SonarQube scan only starts if the coverage tests finish successfully. If a test fails, the first command returns a non-zero exit code and the scanner command will not run. This prevents an analysis from being submitted when the tests have failed.
 
 Exercise 8 – Make the quality gate fail, then pass
 
@@ -97,11 +97,11 @@ A failing quality gate can be used to prevent code from being merged into the ma
 Exercise 9 – Security review and final report
 Quality report
 Metric	First scan	Final scan
-Quality gate	[Original result]	Passed
-Lines of code	[Original number]	[Final number from dashboard]
-Issues	[Original number]	0
-Security hotspots to review	[Original number]	0
-Coverage	[Original percentage]	29.1%
+Quality gate	\[Original result]	Passed
+Lines of code	\[Original number]	\[Final number from dashboard]
+Issues	\[Original number]	0
+Security hotspots to review	\[Original number]	0
+Coverage	\[Original percentage]	29.1%
 
 What changed the most, and what caused it?
 
@@ -109,7 +109,7 @@ The final scan reports zero issues and zero duplications, and the quality gate p
 
 Which fix are you proudest of, and why?
 
-[Describe your actual favourite fix.] I am proud of this fix because it improved the readability and maintainability of the application while keeping the tests passing.
+\[Describe your actual favourite fix.] I am proud of this fix because it improved the readability and maintainability of the application while keeping the tests passing.
 
 What's left, and would you fix it next, or leave it? Why?
 
@@ -124,3 +124,140 @@ Question: Over the last weeks you used tests, Zod, Sentry and SonarQube. If you 
 I would choose automated tests and Sentry. Automated tests help prevent regressions and verify that the application behaves correctly before deployment. Sentry helps detect and investigate errors that occur when the application is actually running. They provide two different but important types of protection. I would still consider input validation and static analysis important, but if I could only keep two tools, these would be my choices.
 
 Note: Historical scan numbers, actual issue examples, fixes and security review decisions must reflect my real project results. I should not invent these values.
+
+
+
+@'
+
+\# Week 13 – A React Frontend for Your Library API
+
+
+
+\## Exercise 1: Create the client with Vite
+
+
+
+\*\*Question: Your project now has two package.json files: one for the API and one for the client. Why? What would go wrong if you installed React in the API's package.json?\*\*
+
+
+
+The API and frontend are separate applications with different dependencies. The API uses packages such as Express and Sequelize, while the client uses React, Vite and Axios. Separate package.json files keep their dependencies independent.
+
+
+
+\*\*Question: What does Vite do for you while you run npm run dev? What happens when you change App.tsx?\*\*
+
+
+
+Vite starts a development server and updates the browser when source files change. Hot module replacement lets me see changes without manually refreshing the page.
+
+
+
+\## Exercise 2: Fetch the books and fix CORS
+
+
+
+\*\*Question: What is CORS, and why did the browser block the request? Why did the same request work in Postman?\*\*
+
+
+
+CORS stands for Cross-Origin Resource Sharing. It controls whether a browser allows a web page to request resources from another origin. My frontend runs on port 5173 and my API on port 3000, so they have different origins. The browser blocked the request because the API had not allowed the frontend's origin. Postman worked because it is not restricted by browser CORS security.
+
+
+
+\*\*Question: Why do we specify origin instead of allowing every origin? What changes when the frontend is online?\*\*
+
+
+
+Specifying the origin is safer because it allows only the intended frontend to make cross-origin browser requests. When the frontend is online, I must change the allowed origin to its production URL.
+
+
+
+\## Exercise 3: Show the books on the page
+
+
+
+\*\*Question: Why does React need a key on every item in a list? Why is book.id better than the index?\*\*
+
+
+
+React uses keys to identify list items when the list changes. A book ID is unique and remains stable when books are added, removed or reordered. An array index can change after deletion or reordering, which can cause React to track the wrong item.
+
+
+
+\*\*Question: What do useState and useEffect do? What happens if the empty array is removed from useEffect?\*\*
+
+
+
+useState stores component data, such as the books and authors. Updating state causes React to render the component again. useEffect runs side effects such as fetching data from the API. The empty dependency array makes the effect run only when the component mounts. Without it, the effect runs after every render and can cause repeated requests when fetching updates state.
+
+
+
+\## Exercise 4: Add a book with POST
+
+
+
+\*\*Question: What does event.preventDefault() do? What happens if it is removed?\*\*
+
+
+
+event.preventDefault() stops the browser's default form submission behavior. Without it, the browser submits the form normally and may reload the page, interrupting the React application's handling of the form.
+
+
+
+\*\*Question: Why does the dropdown use the author's ID as its value instead of the name?\*\*
+
+
+
+The API expects the author's database ID in author\_id. The dropdown displays the name for the user but sends the ID to the API. Typing the ID manually could result in an invalid ID or an author that does not exist.
+
+
+
+\*\*Question: What could go wrong if the API and client schemas are changed independently? Can they be kept in one place?\*\*
+
+
+
+The frontend and backend could end up using different validation rules. The frontend might accept data that the API rejects, or reject data that the API accepts. A shared package containing the schema could be imported by both applications to keep the rules consistent.
+
+
+
+\## Exercise 5: Delete a book with DELETE
+
+
+
+\*\*Question: What does books.filter((book) => book.id !== id) do? Why create a new array?\*\*
+
+
+
+The filter method checks each book and keeps only those whose ID does not match the ID being deleted. It returns a new array without the selected book. Creating a new array avoids mutating React state directly and allows React to detect the update.
+
+
+
+\*\*Question: What happens when you delete a book with a loan, and why? What should the user see?\*\*
+
+
+
+A book referenced by a loan may not be deletable because the database relationship protects the referenced record. The API should return an error. The frontend should show a clear error message and keep the book in the list. The exact behavior should be confirmed by testing this case.
+
+
+
+\## Exercise 6: Edit a book with PUT
+
+
+
+\*\*Question: What is the difference between PUT and PATCH? What happens if genre is missing?\*\*
+
+
+
+PUT replaces the complete resource, while PATCH updates only the fields included in the request. If genre is missing from a PUT request, full-book validation should reject it. With PATCH, genre can remain unchanged if it is not included in the request.
+
+
+
+\*\*Question: Why does the edit form fit PUT better? When would PATCH be better?\*\*
+
+
+
+The edit form contains all the book's fields, so it sends the complete updated book and fits PUT. PATCH would be more suitable for changing only one field, such as updating a book's status without sending all the other fields.
+
+'@ | Add-Content -Path .\\ANSWERS.md
+
