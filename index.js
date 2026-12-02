@@ -1,4 +1,5 @@
 
+import cors from 'cors';
 import { z, ZodError } from 'zod';
 import { reportError } from './utils/reportError.js';
 import './instrument.js';
@@ -13,6 +14,7 @@ import { Book, Author, Member, Loan } from './models/index.js';
 
 const app = express();
 app.use(express.json());
+app.use(cors({ origin: 'http://localhost:5173' }));
 
 const PORT = process.env.PORT || 3000;
 
